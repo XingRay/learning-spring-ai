@@ -4,7 +4,7 @@ logging:
 
 spring:
   application:
-    name: mcp-server
+    name: mcp-server-stdio
 
   main:
     # 使用 stdio 通信， 不需要启动 web 服务器

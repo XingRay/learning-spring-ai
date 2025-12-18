@@ -78,6 +78,11 @@ spring:
 #                - "@baidumap/mcp-server-baidu-map"
 #              env:
 #                BAIDU_MAP_API_KEY: brwpt52QwGKJdZS6scxvcRBgQwH8xYRo
+        sse:
+          connections:
+            mcp-server-user:
+              url: http://localhost:8900
+
 
 redis:
   host: localhost

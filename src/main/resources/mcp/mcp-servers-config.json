@@ -11,13 +11,6 @@
       "env": {
         "BAIDU_MAP_API_KEY": "brwpt52QwGKJdZS6scxvcRBgQwH8xYRo"
       }
-    },
-    "mcp-server-user": {
-      "command": "java",
-      "args": [
-        "-jar",
-        "D:\\code\\study\\ai\\learning-spring-ai\\mcp-server\\build\\libs\\mcp-server-1.0.0.jar"
-      ]
     }
   }
 }

@@ -1,0 +1,16 @@
+server:
+  port: 8900
+
+spring:
+  application:
+    name: mcp-server-sse
+
+  ai:
+    mcp:
+      server:
+        name: mcp-server-weather
+        version: 1.0.0
+        annotation-scanner:
+          enabled: true
+        # protocol: STREAMABLE
+        protocol: SSE
