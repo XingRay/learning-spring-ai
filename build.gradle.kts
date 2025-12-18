@@ -63,6 +63,13 @@ dependencies {
     // db memory
     implementation("org.springframework.ai:spring-ai-starter-model-chat-memory-repository-jdbc")
 
+    // mcp client
+    // https://github.com/spring-projects/spring-ai
+    // 支持 sse和stdio
+    implementation("org.springframework.ai:spring-ai-starter-mcp-client-webflux")
+    // 只支持 stdio
+    // implementation("org.springframework.ai:spring-ai-starter-mcp-client")
+
     // db
     implementation("org.springframework.boot:spring-boot-starter-jdbc")
     // https://mvnrepository.com/artifact/com.mysql/mysql-connector-j

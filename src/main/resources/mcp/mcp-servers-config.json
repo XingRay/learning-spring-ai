@@ -1,0 +1,25 @@
+{
+  "mcpServers": {
+    "baidu-map": {
+      "command": "cmd",
+      "args": [
+        "/c",
+        "npx",
+        "-y",
+        "@baidumap/mcp-server-baidu-map"
+      ],
+      "env": {
+        "BAIDU_MAP_API_KEY": "brwpt52QwGKJdZS6scxvcRBgQwH8xYRo"
+      }
+    },
+    "mcp-server-user": {
+      "command": "java",
+      "args": [
+        "-Dspring.ai.mcp.server.stdio=true",
+        "-Dlogging.pattern.console=",
+        "-jar",
+        "D:\\code\\study\\ai\\learning-spring-ai\\mcp-server\\build\\libs\\mcp-server-1.0.0.jar"
+      ]
+    }
+  }
+}

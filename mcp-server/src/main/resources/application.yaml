@@ -1,0 +1,16 @@
+spring:
+  application:
+    name: mcp-server
+
+  main:
+    # 使用 stdio 通信， 不需要启动 web 服务器
+    web-application-type: none
+    # 必须禁用
+    banner-mode: off
+
+  ai:
+    mcp:
+      server:
+        name: mcp-server-user
+        version: 1.0.0
+        stdio: true

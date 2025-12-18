@@ -25,7 +25,6 @@ class ToolController(
                 spec.param(ChatMemory.CONVERSATION_ID, "30")
             }
             .user(message)
-            .toolCallbacks(toolService.getToolCallbackList())
             .call().content() ?: ""
     }
 }

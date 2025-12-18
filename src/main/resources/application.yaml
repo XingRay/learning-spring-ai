@@ -1,13 +1,23 @@
 server:
   port: 8080
+  servlet:
+    encoding:
+      charset: utf-8
+      force: true
+      enabled: true
 
 logging:
   level:
     root: info
     cn.nanosecond.learningspringai: debug
     org.springframework.ai.chat.client.advisor: trace
+    io.modelcontextprotocol.client: debug
+    io.modelcontextprotocol.spec: debug
 
 spring:
+  main:
+    allow-bean-definition-overriding: true
+
   application:
     name: learning-spring-ai
 
@@ -50,7 +60,24 @@ spring:
             initialize-schema: always
             schema: classpath:org/springframework/ai/chat/memory/repository/jdbc/schema-@@platform@@.sql
 
-
+    mcp:
+      client:
+        type: sync
+        request-timeout: 60000
+        stdio:
+          # 将 mcp server 配置到单独的配置文件中
+          servers-configuration: classpath:/mcp/mcp-servers-config.json
+          # 直接配置在配置文件中
+#          connections:
+#            baidu-map:
+#              command: cmd
+#              args:
+#                - /c
+#                - npx
+#                - -y
+#                - "@baidumap/mcp-server-baidu-map"
+#              env:
+#                BAIDU_MAP_API_KEY: brwpt52QwGKJdZS6scxvcRBgQwH8xYRo
 
 redis:
   host: localhost
