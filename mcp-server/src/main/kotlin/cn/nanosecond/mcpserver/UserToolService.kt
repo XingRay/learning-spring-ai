@@ -1,9 +1,9 @@
 package cn.nanosecond.mcpserver
 
-import org.springframework.ai.tool.annotation.Tool
-import org.springframework.stereotype.Service
+import org.springaicommunity.mcp.annotation.McpTool
+import org.springframework.stereotype.Component
 
-@Service
+@Component
 class UserToolService {
     var userScore = mapOf(
         "xushu" to 99.0,
@@ -11,7 +11,7 @@ class UserToolService {
         "lisi" to 3.0
     )
 
-    @Tool(name = "getUserScore", description = "获取用户分数")
+    @McpTool(name = "getUserScore", description = "获取用户分数")
     fun getUserScore(username: String?): String {
         if (userScore.containsKey(username)) {
             return userScore.get(username).toString()
