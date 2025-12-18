@@ -1,3 +1,7 @@
+logging:
+  pattern:
+    console: ""
+
 spring:
   application:
     name: mcp-server
