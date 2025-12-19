@@ -47,12 +47,20 @@ spring:
         options:
           #          model: qwen-max-latest
           model: qwen3-max
+      embedding:
+        options:
+          dimensions: 1536
+          model: text-embedding-v4
+
 
     ollama:
       # 默认值
       base-url: http://localhost:11434
       chat:
         model: gemma3:27b
+      embedding:
+        model: nomic-embed-text
+
     chat:
       memory:
         repository:
@@ -64,24 +72,14 @@ spring:
       client:
         type: sync
         request-timeout: 60000
-        stdio:
+#        stdio:
           # 将 mcp server 配置到单独的配置文件中
-          servers-configuration: classpath:/mcp/mcp-servers-config.json
-          # 直接配置在配置文件中
+#          servers-configuration: classpath:/mcp/mcp-servers-config.json
+
+#        sse:
 #          connections:
-#            baidu-map:
-#              command: cmd
-#              args:
-#                - /c
-#                - npx
-#                - -y
-#                - "@baidumap/mcp-server-baidu-map"
-#              env:
-#                BAIDU_MAP_API_KEY: brwpt52QwGKJdZS6scxvcRBgQwH8xYRo
-        sse:
-          connections:
-            mcp-server-user:
-              url: http://localhost:8900
+#            mcp-server-user:
+#              url: http://localhost:8900
 
 
 redis:

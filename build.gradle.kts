@@ -1,9 +1,9 @@
 plugins {
-    kotlin("jvm") version "2.3.0"
-    kotlin("plugin.spring") version "2.3.0"
-    id("org.springframework.boot") version "3.5.9"
-    id("io.spring.dependency-management") version "1.1.7"
-    id("org.graalvm.buildtools.native") version "0.11.3"
+    alias(libs.plugins.kotlin.jvm)
+    alias(libs.plugins.kotlin.plugin.spring)
+    alias(libs.plugins.spring.boot)
+    alias(libs.plugins.spring.dependency.management)
+    alias(libs.plugins.graalvm.buildtools.native)
 }
 
 group = "cn.nanosecond"
@@ -58,10 +58,19 @@ dependencies {
     implementation("com.alibaba.cloud.ai:spring-ai-alibaba-starter-dashscope:1.1.0.0-RC1")
     // https://github.com/dashscope/dashscope-sdk-java
     implementation("com.alibaba:dashscope-sdk-java:2.22.3") {
+        // spring已经默认引入了 logback
         exclude(group = "org.slf4j", module = "slf4j-simple")
     }
     // db memory
     implementation("org.springframework.ai:spring-ai-starter-model-chat-memory-repository-jdbc")
+
+    // vector
+    implementation("org.springframework.ai:spring-ai-advisors-vector-store")
+
+    // 读取 markdown 文件
+    implementation("org.springframework.ai:spring-ai-markdown-document-reader")
+    // 读取 pdf 文件
+    implementation("org.springframework.ai:spring-ai-pdf-document-reader")
 
     // mcp client
     // https://github.com/spring-projects/spring-ai
