@@ -15,6 +15,9 @@ logging:
     io.modelcontextprotocol.spec: debug
 
 spring:
+  profiles:
+    # 加载 application-secret.yml 配置文件
+    include: secret
   main:
     allow-bean-definition-overriding: true
 
@@ -35,14 +38,16 @@ spring:
 
   ai:
     deepseek:
-      api-key: sk-59eae33bddb34acc96ee1673824b7478
+      # 在 application-secret.yml 中配置
+      # api-key: xxx
       base-url: https://api.deepseek.com
       chat:
         options:
           model: deepseek-chat
 
     dashscope:
-      api-key: sk-fbbd8f21f2104ac59a70212c0d3dc29a
+      # 在 application-secret.yml 中配置
+      # api-key: xxx
       chat:
         options:
           #          model: qwen-max-latest
@@ -63,7 +68,8 @@ spring:
 
     google:
       genai:
-        api-key: xxx
+        # 在 application-secret.yml 中配置
+        # api-key: xxx
         chat:
           options:
             model: gemini-3-pro-image-preview
@@ -81,8 +87,8 @@ spring:
       client:
         type: sync
         request-timeout: 60000
-#        stdio:
-          # 将 mcp server 配置到单独的配置文件中
+        #        stdio:
+        # 将 mcp server 配置到单独的配置文件中
 #          servers-configuration: classpath:/mcp/mcp-servers-config.json
 
 #        sse:
