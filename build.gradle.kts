@@ -25,7 +25,7 @@ dependencyManagement {
         mavenBom("org.springframework.cloud:spring-cloud-dependencies:2025.0.1")
         // spring ai bom
         mavenBom("org.springframework.ai:spring-ai-bom:1.1.2")
-        mavenBom("com.alibaba.cloud.ai:spring-ai-alibaba-bom:1.1.0.0-RC1")
+        mavenBom("com.alibaba.cloud.ai:spring-ai-alibaba-bom:1.1.0.0-RC2")
     }
 }
 
@@ -43,6 +43,9 @@ dependencies {
     implementation("org.springframework.ai:spring-ai-openai")
     implementation("org.springframework.ai:spring-ai-starter-model-deepseek")
 //    implementation("org.springframework.ai:spring-ai-starter-model-openai")
+    implementation("org.springframework.ai:spring-ai-starter-model-google-genai")
+    implementation("com.google.genai:google-genai:1.32.0")
+
     // ollama
     implementation("org.springframework.ai:spring-ai-starter-model-ollama")
     implementation("org.springframework.ai:spring-ai-autoconfigure-model-chat-memory")

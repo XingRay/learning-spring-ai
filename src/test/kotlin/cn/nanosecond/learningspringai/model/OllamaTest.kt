@@ -1,4 +1,4 @@
-package cn.nanosecond.learningspringai
+package cn.nanosecond.learningspringai.model
 
 import org.junit.jupiter.api.Test
 import org.springframework.ai.chat.messages.UserMessage
